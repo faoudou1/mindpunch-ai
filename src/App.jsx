@@ -78,6 +78,7 @@ export default function App() {
   const [isMatchFinished, setIsMatchFinished] = useState(false);
   const [pendingOutcome, setPendingOutcome] = useState(null);
   const [fallbackAlert, setFallbackAlert] = useState(false);
+  const [fallbackReason, setFallbackReason] = useState('');
   const [activeReport, setActiveReport] = useState(null);
 
   const pendingReportRef = useRef(null);
@@ -163,6 +164,7 @@ export default function App() {
     setIsMatchFinished(false);
     setPendingOutcome(null);
     setFallbackAlert(false);
+    setFallbackReason('');
     pendingReportRef.current = null;
     setView('arena');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -216,6 +218,7 @@ export default function App() {
     setIsThinking(true);
     setThinkingStage('referee');
     setFallbackAlert(false);
+    setFallbackReason('');
 
     // 调用 3-Agent 编排服务（Live 模式并行执行 Trigger + Referee，含 12s 超时与 1 次重试）
     const result = await orchestrateTurn({
@@ -236,10 +239,11 @@ export default function App() {
 
     if (result.fallbackUsed) {
       setFallbackAlert(true);
+      setFallbackReason(result.fallbackReason || '');
       showToast(
         'warning',
         t(lang, 'toastFallbackTitle'),
-        `${t(lang, 'toastFallbackMsg')} (${result.fallbackReason})`
+        `${result.fallbackReason ? `${result.fallbackReason} — ` : ''}${t(lang, 'toastFallbackMsg')}`
       );
     }
 
@@ -470,6 +474,11 @@ export default function App() {
               isCoachGenerating={isCoachGenerating}
               telemetry={telemetry}
               fallbackAlert={fallbackAlert}
+              fallbackReason={fallbackReason}
+              onOpenSettings={() => {
+                playClick();
+                setIsSettingsOpen(true);
+              }}
               onSendMessage={handleSendMessage}
               onFinishNow={() => {
                 playClick();

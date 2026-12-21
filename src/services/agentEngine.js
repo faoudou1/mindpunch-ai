@@ -181,6 +181,61 @@ function inferStrategyFromReferee(refereeJson, emotion) {
 // 3. 带 12s 超时 + 1 次自动重试的 LLM 请求封装
 // ============================================================
 
+// 校验 Base URL 格式与协议（防止无意义等待）
+function validateBaseUrl(rawUrl) {
+  const value = String(rawUrl || 'https://api.openai.com/v1').trim().replace(/\/+$/, '');
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new Error('INVALID_BASE_URL');
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol)) {
+    throw new Error('INVALID_BASE_URL');
+  }
+  return value;
+}
+
+// 将底层 fetch / HTTP 错误翻译为清晰可读的双语诊断说明
+export function formatFriendlyApiError(err, settings, lang = 'zh-CN') {
+  const isHK = lang === 'zh-HK';
+  const raw = String(err?.message || err || '');
+  const baseUrl = String(settings?.baseUrl || '').toLowerCase();
+  const isLocalHost =
+    baseUrl.includes('127.0.0.1') || baseUrl.includes('localhost') || baseUrl.includes('0.0.0.0');
+
+  if (raw.includes('INVALID_BASE_URL')) {
+    return isHK ? 'Base URL 格式無效（請填完整 http:// 或 https:// 地址）' : 'Base URL 格式无效（请填写完整的 http:// 或 https:// 地址）';
+  }
+  if (raw.includes('Missing API Key') || raw.includes('API Key is empty')) {
+    return isHK ? '未填寫 API Key' : '未填写 API Key';
+  }
+  if (raw.includes('401') || raw.includes('403')) {
+    return isHK ? 'API Key 無效或冇權限 (HTTP 401/403)' : 'API Key 无效或无权限 (HTTP 401/403)';
+  }
+  if (raw.includes('404')) {
+    return isHK ? 'Base URL 或模型名稱唔存在 (HTTP 404)' : 'Base URL 或模型名称不存在 (HTTP 404)';
+  }
+  if (raw.includes('429')) {
+    return isHK ? 'API 觸發限流或額度不足 (HTTP 429)' : 'API 触发限流或额度不足 (HTTP 429)';
+  }
+  if (raw.includes('Timeout') || raw.includes('AbortError')) {
+    return isHK ? 'API 響應超時（超過 12 秒）' : 'API 响应超时（超过 12 秒）';
+  }
+  if (isLocalHost && (raw.includes('Failed to fetch') || raw.includes('NetworkError'))) {
+    return isHK
+      ? '無法連接本地地址（127.0.0.1 喺 HTTPS 頁面會被瀏覽器攔截，或本地服務未啟動）'
+      : '无法连接本地地址（127.0.0.1 在线上 HTTPS 页面会被浏览器拦截，或本地服务未启动）';
+  }
+  if (raw.includes('Failed to fetch') || raw.includes('NetworkError')) {
+    return isHK ? '網絡無法連接或跨域 (CORS) 被攔截' : '网络无法连接或跨域 (CORS) 被拦截';
+  }
+  if (raw.includes('JSON')) {
+    return isHK ? '模型返回格式異常（非有效 JSON）' : '模型返回格式异常（非有效 JSON）';
+  }
+  return raw || (isHK ? '未知 API 錯誤' : '未知 API 错误');
+}
+
 async function fetchSingleCompletion({ settings, systemPrompt, userPrompt, temperature, signal }) {
   const apiKey = String(settings?.apiKey || '').trim();
   if (!apiKey) {
@@ -209,7 +264,7 @@ async function fetchSingleCompletion({ settings, systemPrompt, userPrompt, tempe
   }
 
   // 默认任意 OpenAI 兼容端点（OpenAI / DeepSeek / OpenRouter / 本地 Ollama）
-  const baseUrl = String(settings.baseUrl || 'https://api.openai.com/v1').trim().replace(/\/+$/, '');
+  const baseUrl = validateBaseUrl(settings.baseUrl);
   const model = String(settings.model || 'gpt-4o-mini').trim();
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
@@ -453,8 +508,8 @@ export async function orchestrateTurn({
       },
     };
   } catch (err) {
-    // 任意失败（超时 / 限流 / CORS / JSON 格式损坏）均无缝回退 Mock Engine
-    const reason = String(err?.message || 'Live API unavailable');
+    // 任意失败（超时 / 限流 / CORS / 无效 Base URL / JSON 格式损坏）均无缝回退 Mock Engine 并返回可读原因
+    const reason = formatFriendlyApiError(err, settings, lang);
     const mock = evaluateTurn({
       scenarioId,
       difficulty,
@@ -609,7 +664,7 @@ export async function orchestrateCoachDebrief({
       },
     };
   } catch (err) {
-    const reason = String(err?.message || 'Coach API unavailable');
+    const reason = formatFriendlyApiError(err, settings, lang);
     return {
       report: baseReport,
       fallbackUsed: true,

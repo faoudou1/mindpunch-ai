@@ -44,6 +44,8 @@ export default function ArenaView({
   isCoachGenerating,
   telemetry,
   fallbackAlert,
+  fallbackReason,
+  onOpenSettings,
   onSendMessage,
   onFinishNow,
   onExitLobby,
@@ -180,11 +182,25 @@ export default function ArenaView({
         </div>
       </section>
 
-      {/* Live API 回退提示条 */}
+      {/* Live API 回退提示条（展示具体原因与检查设置快捷按钮） */}
       {fallbackAlert && (
-        <div className="rounded-xl border border-[#FFB800]/50 bg-[#FFB800]/10 px-3.5 py-2 flex items-center gap-2 text-xs text-[#FFB800]">
-          <AlertTriangle className="w-4 h-4 shrink-0" />
-          <span>{t(lang, 'fallbackNotice')}</span>
+        <div className="rounded-xl border border-[#FF3B5C]/55 bg-[#FF3B5C]/12 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#FFD166]">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
+            <AlertTriangle className="w-4 h-4 text-[#FF3B5C] shrink-0 mt-0.5 sm:mt-0" />
+            <span className="break-words">
+              <strong className="text-white mr-1">{t(lang, 'fallbackNotice')}</strong>
+              {fallbackReason ? `（${fallbackReason}）` : ''}
+            </span>
+          </div>
+          {onOpenSettings && (
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="self-start sm:self-auto shrink-0 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-[#FFB800]/50 text-[#FFB800] hover:bg-[#FFB800]/15 font-bold transition-colors whitespace-nowrap"
+            >
+              {t(lang, 'checkSettingsBtn')}
+            </button>
+          )}
         </div>
       )}
 

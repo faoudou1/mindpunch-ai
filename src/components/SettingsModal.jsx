@@ -134,6 +134,18 @@ export default function SettingsModal({ isOpen, lang, settings, onClose, onSave 
                     placeholder="https://api.openai.com/v1"
                     className="w-full h-10 rounded-xl bg-[#0B0F19] border border-slate-700 px-3 text-sm font-mono text-white focus:outline-none focus:border-[#00E5FF]"
                   />
+                  {typeof window !== 'undefined' &&
+                    window.location.protocol === 'https:' &&
+                    /(127\.0\.0\.1|localhost|0\.0\.0\.0)/i.test(draft.baseUrl || '') && (
+                      <div className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-[#FF3B5C]/10 border border-[#FF3B5C]/35 px-2.5 py-1.5 text-[11px] text-[#FF8A9E]">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>
+                          {lang === 'zh-HK'
+                            ? '目前係 HTTPS 網頁，瀏覽器通常會攔截 127.0.0.1 / localhost 嘅本地 HTTP 請求。'
+                            : '当前为 HTTPS 页面，浏览器安全策略通常会拦截对 127.0.0.1 / localhost 本地 HTTP 地址的请求。'}
+                        </span>
+                      </div>
+                    )}
                 </div>
               )}
 
