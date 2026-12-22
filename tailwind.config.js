@@ -4,13 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        'lab-bg': '#0B0F19',
-        'lab-panel': '#12192B',
-        'lab-panel-light': '#19223B',
-        'villain-red': '#FF3B5C',
-        'composure-cyan': '#00E5FF',
-        'referee-amber': '#FFB800',
-        'lab-green': '#22E58B',
+        paper: '#F6F1E7',
+        ivory: '#FFFDF7',
+        ink: '#141414',
+        vermilion: '#D9381E',
+        taxi: '#F5B700',
+        mtr: '#0F6A4F',
       },
       fontFamily: {
         display: ['"Space Grotesk"', '"Noto Sans SC"', '"Noto Sans HK"', 'sans-serif'],
@@ -18,9 +17,9 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        'neon-red': '0 0 24px rgba(255, 59, 92, 0.35)',
-        'neon-cyan': '0 0 24px rgba(0, 229, 255, 0.35)',
-        'neon-amber': '0 0 20px rgba(255, 184, 0, 0.32)',
+        brutal: '4px 4px 0 #141414',
+        'brutal-sm': '3px 3px 0 #141414',
+        'brutal-lg': '6px 6px 0 #141414',
       },
       keyframes: {
         'hit-shake': {
@@ -58,7 +57,7 @@ export default {
         },
         'float-up': {
           '0%': { opacity: '0', transform: 'translate3d(-50%, 16px, 0) scale(0.75)' },
-          '18%': { opacity: '1', transform: 'translate3d(-50%, -4px, 0) scale(1.18)' },
+          '18%': { opacity: '1', transform: 'translate3d(-50%, -4px, 0) scale(1.16)' },
           '100%': { opacity: '0', transform: 'translate3d(-50%, -74px, 0) scale(0.95)' },
         },
         'danmaku-slide': {
@@ -68,29 +67,24 @@ export default {
           '100%': { transform: 'translate3d(-120%, 0, 0)', opacity: '0' },
         },
         'breath': {
-          '0%, 100%': { transform: 'translateY(0px) scale(1)' },
-          '50%': { transform: 'translateY(-4px) scale(1.012)' },
-        },
-        'pulse-glow': {
-          '0%, 100%': { opacity: '0.55' },
-          '50%': { opacity: '1' },
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-3px)' },
         },
         'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translate3d(0, 14px, 0)' },
+          '0%': { opacity: '0', transform: 'translate3d(0, 10px, 0)' },
           '100%': { opacity: '1', transform: 'translate3d(0, 0, 0)' },
         },
       },
       animation: {
         'hit-shake': 'hit-shake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97)',
-        'hit-flash': 'hit-flash 0.42s ease-out forwards',
+        'hit-flash': 'hit-flash 0.38s ease-out forwards',
         'screen-shake': 'screen-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97)',
         'shock-stagger': 'shock-stagger 0.48s cubic-bezier(0.22, 1, 0.36, 1)',
         'shock-white-flash': 'shock-white-flash 0.3s ease-out forwards',
         'float-up': 'float-up 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards',
         'danmaku-slide': 'danmaku-slide 4.8s linear forwards',
         'breath': 'breath 3.6s ease-in-out infinite',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-        'fade-in-up': 'fade-in-up 0.4s ease-out forwards',
+        'fade-in-up': 'fade-in-up 0.35s ease-out forwards',
       },
     },
   },

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { t } from '../data/i18n.js';
 import { exportHistoryCsv, resolveAvgLatencyMs } from '../utils/exportCsv.js';
+import { getOutcomeTheme, getScoreColor } from '../utils/editorialTheme.js';
 
 export default function HistoryDrawer({
   isOpen,
@@ -41,18 +42,18 @@ export default function HistoryDrawer({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      {/* 遮罩 */}
-      <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={onClose} />
+      {/* 扁平遮罩（无 backdrop-blur） */}
+      <div className="absolute inset-0 bg-[#141414]/45" onClick={onClose} />
 
-      {/* 右侧抽屉 */}
-      <aside className="relative w-full max-w-md h-full bg-[#0E1424] border-l border-slate-700/60 shadow-2xl flex flex-col">
+      {/* 右侧档案抽屉 */}
+      <aside className="relative w-full max-w-md h-full bg-[#FFFDF7] border-l-[3px] border-[#141414] shadow-[-6px_0_0_rgba(20,20,20,0.2)] flex flex-col">
         {/* 顶部标题栏 */}
-        <div className="px-4 sm:px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div className="px-4 sm:px-5 py-3.5 bg-[#141414] text-[#FFFDF7] border-b-[3px] border-[#141414] flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="font-display font-bold text-base sm:text-lg text-white truncate">
+            <h2 className="font-display font-black text-base sm:text-lg text-[#FFFDF7] truncate">
               {t(lang, 'historyTitle')}
             </h2>
-            <p className="text-[10px] font-mono text-slate-400">
+            <p className="text-[10px] font-mono font-bold text-[#F5B700]">
               {history.length} PLAYTEST RECORDS
             </p>
           </div>
@@ -63,7 +64,7 @@ export default function HistoryDrawer({
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-[#00E5FF]/45 bg-[#00E5FF]/12 hover:bg-[#00E5FF]/22 text-[#00E5FF] text-[11px] font-mono font-bold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1 h-8 px-2.5 border-2 border-[#FFFDF7] bg-[#F5B700] hover:bg-[#ffca26] text-[#141414] text-[11px] font-mono font-extrabold transition-colors whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" />
                   <span>{t(lang, 'exportCsvBtn')}</span>
@@ -73,7 +74,7 @@ export default function HistoryDrawer({
                   onClick={onClearHistory}
                   title={t(lang, 'clearHistoryBtn')}
                   aria-label={t(lang, 'clearHistoryBtn')}
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#FF3B5C]/40 bg-[#FF3B5C]/10 hover:bg-[#FF3B5C]/20 text-[#FF3B5C] transition-colors shrink-0"
+                  className="inline-flex items-center justify-center w-8 h-8 border-2 border-[#FFFDF7] bg-[#D9381E] hover:bg-[#bf2f17] text-white transition-colors shrink-0"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -83,7 +84,7 @@ export default function HistoryDrawer({
               type="button"
               onClick={onClose}
               aria-label={t(lang, 'closeBtn')}
-              className="w-8 h-8 rounded-lg border border-slate-700 bg-slate-900 flex items-center justify-center text-slate-300 hover:text-white shrink-0"
+              className="w-8 h-8 border-2 border-[#FFFDF7] bg-[#FFFFFF] hover:bg-[#F5B700] flex items-center justify-center text-[#141414] shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -93,20 +94,20 @@ export default function HistoryDrawer({
         {/* 商业计划书 Playtest 汇总条 */}
         {history.length > 0 && (
           <div className="px-4 pt-3 pb-1">
-            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-900/85 border border-slate-800 p-2.5 text-center">
-              <div>
-                <div className="font-mono font-black text-base text-white">{totalMatches}</div>
-                <div className="text-[10px] text-slate-400">{t(lang, 'statsMatches')}</div>
+            <div className="grid grid-cols-3 border-2 border-[#141414] shadow-[3px_3px_0_#141414] bg-[#FFFFFF] text-center divide-x-2 divide-[#141414]">
+              <div className="p-2.5">
+                <div className="font-mono font-extrabold text-base text-[#141414]">{totalMatches}</div>
+                <div className="text-[10px] font-bold text-[#141414]/65">{t(lang, 'statsMatches')}</div>
               </div>
-              <div className="border-x border-slate-800">
-                <div className="font-mono font-black text-base text-[#00E5FF]">{overallAvgScore}</div>
-                <div className="text-[10px] text-slate-400">{t(lang, 'statsAvgScore')}</div>
+              <div className="p-2.5 bg-[#E6F2EE]">
+                <div className="font-mono font-extrabold text-base text-[#0F6A4F]">{overallAvgScore}</div>
+                <div className="text-[10px] font-bold text-[#141414]/65">{t(lang, 'statsAvgScore')}</div>
               </div>
-              <div>
-                <div className="font-mono font-black text-base text-[#FFB800]">
+              <div className="p-2.5 bg-[#FEF5D6]">
+                <div className="font-mono font-extrabold text-base text-[#141414]">
                   {overallAvgLatency !== null ? `${overallAvgLatency}ms` : '--'}
                 </div>
-                <div className="text-[10px] text-slate-400">{t(lang, 'statsAvgLatency')}</div>
+                <div className="text-[10px] font-bold text-[#141414]/65">{t(lang, 'statsAvgLatency')}</div>
               </div>
             </div>
           </div>
@@ -115,13 +116,14 @@ export default function HistoryDrawer({
         {/* 列表 */}
         <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
           {history.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-16 text-slate-400 text-sm">
-              <ShieldCheck className="w-10 h-10 text-slate-600 mb-3" />
+            <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-16 text-[#141414]/60 text-sm font-medium">
+              <ShieldCheck className="w-10 h-10 text-[#141414]/35 mb-3" />
               <p>{t(lang, 'historyEmpty')}</p>
             </div>
           ) : (
             history.map((rec) => {
-              const color = rec.titleBadge?.color || '#00E5FF';
+              const outTheme = getOutcomeTheme(rec.outcome);
+              const scoreColor = getScoreColor(rec.avgScore || 0);
               const lat = resolveAvgLatencyMs(rec);
               const dateStr = new Date(rec.createdAt).toLocaleString(
                 lang === 'zh-HK' ? 'zh-HK' : 'zh-CN',
@@ -138,65 +140,65 @@ export default function HistoryDrawer({
                   : rec.outcome === 'overwhelmed'
                   ? 'OVERWHELMED'
                   : 'COMPLETED';
-              const outcomeCls =
-                rec.outcome === 'victory'
-                  ? 'text-[#22E58B] border-[#22E58B]/40 bg-[#22E58B]/10'
-                  : rec.outcome === 'overwhelmed'
-                  ? 'text-[#FF3B5C] border-[#FF3B5C]/40 bg-[#FF3B5C]/10'
-                  : 'text-[#00E5FF] border-[#00E5FF]/40 bg-[#00E5FF]/10';
 
               return (
                 <button
                   key={rec.id}
                   type="button"
                   onClick={() => onSelectRecord(rec)}
-                  className="text-left rounded-2xl p-3.5 bg-slate-900/80 border border-slate-800 hover:border-[#00E5FF]/55 transition-all group flex items-center justify-between gap-3"
+                  className="brutal-btn text-left p-3.5 bg-[#FFFFFF] hover:bg-[#FEF5D6] group flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0 flex flex-col gap-1.5 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {rec.outcome === 'victory' ? (
-                        <Trophy className="w-3.5 h-3.5 text-[#22E58B] shrink-0" />
+                        <Trophy className="w-3.5 h-3.5 text-[#0F6A4F] shrink-0" />
                       ) : rec.outcome === 'overwhelmed' ? (
-                        <AlertCircle className="w-3.5 h-3.5 text-[#FF3B5C] shrink-0" />
+                        <AlertCircle className="w-3.5 h-3.5 text-[#D9381E] shrink-0" />
                       ) : (
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#141414] shrink-0" />
                       )}
-                      <span className="font-display font-bold text-sm text-white truncate">
+                      <span className="font-display font-black text-sm text-[#141414] truncate">
                         {rec.scenarioName}
                       </span>
-                      <span className="px-1.5 py-0.5 rounded bg-slate-800 font-mono text-[10px] text-slate-300">
+                      <span className="px-1.5 py-0.5 bg-[#F6F1E7] border border-[#141414] font-mono text-[10px] font-bold text-[#141414]">
                         Lv.{rec.difficulty}
                       </span>
-                      <span className={`px-1.5 py-0.5 rounded border font-mono text-[9px] font-bold ${outcomeCls}`}>
+                      <span
+                        className="px-1.5 py-0.5 border border-[#141414] font-mono text-[9px] font-extrabold"
+                        style={{ backgroundColor: outTheme.bg, color: outTheme.fg }}
+                      >
                         {outcomeText}
                       </span>
                     </div>
 
-                    <div className="text-xs font-bold truncate" style={{ color }}>
+                    <div className="text-xs font-extrabold text-[#141414] truncate">
                       {rec.titleBadge?.name}
                     </div>
 
-                    <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[10px] font-mono text-slate-400">
+                    <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[10px] font-mono font-bold text-[#141414]/65">
                       <span className="inline-flex items-center gap-1">
-                        <Globe className="w-3 h-3 text-slate-500" />
+                        <Globe className="w-3 h-3" />
                         {rec.lang === 'zh-HK' ? '香港粵語' : '普通话'}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[#FFB800]">
+                      <span className="inline-flex items-center gap-1 text-[#0F6A4F]">
                         <Clock className="w-3 h-3" />
                         {lat !== '' ? `${lat} ms` : '-- ms'}
                       </span>
-                      <span className="text-slate-500">{dateStr}</span>
+                      <span>{dateStr}</span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
                     <div className="text-right">
-                      <div className="font-mono font-black text-xl text-white leading-none">
+                      <div
+                        className="font-mono font-extrabold text-xl leading-none"
+                        style={{ color: scoreColor }}
+                      >
                         {rec.avgScore}
                       </div>
-                      <div className="text-[9px] font-mono text-slate-400">AVG</div>
+                      <div className="text-[9px] font-mono font-bold text-[#141414]/55">AVG</div>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-[#00E5FF] group-hover:translate-x-0.5 transition-all" />
+                    <ChevronRight className="w-4 h-4 text-[#141414] group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </button>
               );

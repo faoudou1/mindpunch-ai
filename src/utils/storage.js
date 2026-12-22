@@ -3,7 +3,7 @@
 const KEYS = {
   SETTINGS: 'mindpunch_settings_v1',
   HISTORY: 'mindpunch_history_v1',
-  PREFS: 'mindpunch_prefs_v1',
+  PREFS: 'mindpunch_prefs_v2',
 };
 
 export const DEFAULT_SETTINGS = {
@@ -15,8 +15,9 @@ export const DEFAULT_SETTINGS = {
 };
 
 export const DEFAULT_PREFS = {
-  lang: 'zh-CN', // 'zh-CN' | 'zh-HK'
+  lang: 'zh-HK', // 'zh-CN' | 'zh-HK'
   isMuted: false,
+  voiceEnabled: true,
 };
 
 export function loadSettings() {

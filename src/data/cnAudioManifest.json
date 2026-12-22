@@ -1,0 +1,527 @@
+[
+  {
+    "id": "boss_opening_1",
+    "scenario": "boss",
+    "file": "boss_opening_1.mp3",
+    "normalizedKey": "这个项目汇报出了点小偏差，我觉得你最近思路不太清晰啊，今晚顺便再理一版吧？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_opening_2",
+    "scenario": "boss",
+    "file": "boss_opening_2.mp3",
+    "normalizedKey": "大老板刚才很不满意！方案明明是你主导的，怎么能交这种东西？今晚不改到满意别急着走，公司培养你不容易。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_opening_3",
+    "scenario": "boss",
+    "file": "boss_opening_3.mp3",
+    "normalizedKey": "你在公司拿高薪是来解决问题的，不是来制造事故的！这口锅本来就该你背，通宵重做，明天一早给我，别跟我谈什么加班费，格局小了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_ko",
+    "scenario": "boss",
+    "file": "boss_ko.mp3",
+    "normalizedKey": "行、行吧……你别往群里发邮件了，这事算我沟通没到位，今晚你准点下班行了吧！",
+    "matchMode": "endsWith"
+  },
+  {
+    "id": "boss_win_smug",
+    "scenario": "boss",
+    "file": "boss_win_smug.mp3",
+    "normalizedKey": "早就说过你抗压能力不行，年轻还是得多磨练，今晚这份 PPT 顺便把我的部分也改了。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_opening_1",
+    "scenario": "relative",
+    "file": "relative_opening_1.mp3",
+    "normalizedKey": "哎呀，今年过年怎么还是一个人回来呀？二姨认识个条件挺不错的小伙/姑娘，抽空见一面呗？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_opening_2",
+    "scenario": "relative",
+    "file": "relative_opening_2.mp3",
+    "normalizedKey": "你也老大不小了，别老这么挑三拣四！你表姐二胎都上幼儿园了，你还不急，爸妈晚上都急得睡不着！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_opening_3",
+    "scenario": "relative",
+    "file": "relative_opening_3.mp3",
+    "normalizedKey": "我跟你说句难听的，你再这么自私只顾着自己玩，年纪大了谁要你？你爸妈辛辛苦苦供你读书，不是让你光棍一辈子给亲戚看笑话的！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_ko",
+    "scenario": "relative",
+    "file": "relative_ko.mp3",
+    "normalizedKey": "好好好，二姨不管了不管了！你们年轻人主意大，快夹菜吃饭吧，别拉着我说什么人生投资回报率了……",
+    "matchMode": "endsWith"
+  },
+  {
+    "id": "relative_win_smug",
+    "scenario": "relative",
+    "file": "relative_win_smug.mp3",
+    "normalizedKey": "看吧，我说中了你心里也不痛快。听二姨一句劝，下周六下午就把微信加上去相亲！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_opening_1",
+    "scenario": "client",
+    "file": "client_opening_1.mp3",
+    "normalizedKey": "这一版挺不错的，但还差一点点感觉——能不能给我一种“五彩斑斓的黑”，低调中带点炸裂的高级感？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_opening_2",
+    "scenario": "client",
+    "file": "client_opening_2.mp3",
+    "normalizedKey": "老板看了说预算要砍一半，但功能还得再加一倍！你们这么专业，顺便明天一早出三版完全不同的方案没问题吧？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_opening_3",
+    "scenario": "client",
+    "file": "client_opening_3.mp3",
+    "normalizedKey": "我不管合同里怎么写！预算就给一半，需求全都要上，还要“一眼震撼但又看不出设计痕迹”。改不好我就换供应商，还去朋友圈避雷你们！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_ko",
+    "scenario": "client",
+    "file": "client_ko.mp3",
+    "normalizedKey": "停停停……别再给我发变更报价单了！按原合同范围和预算走，V1 锁版，我这就去跟老板签字！",
+    "matchMode": "endsWith"
+  },
+  {
+    "id": "client_win_smug",
+    "scenario": "client",
+    "file": "client_win_smug.mp3",
+    "normalizedKey": "我就说你们乙方还是得听我们的嘛！明天早上八点记得把“会呼吸的纯黑”三版一起发来。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_apology_submit_1",
+    "scenario": "boss",
+    "file": "boss_apology_submit_1.mp3",
+    "normalizedKey": "哼，你现在终于肯承认问题、说「*」了？早这么配合不就完了。今晚把我的汇报页也顺手重做了吧。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_apology_submit_2",
+    "scenario": "boss",
+    "file": "boss_apology_submit_2.mp3",
+    "normalizedKey": "行，既然你都主动表态要搞定「*」了，那这次复盘纪要你就自己把责任认下来，我对大老板也有交代。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_apology_submit_3",
+    "scenario": "boss",
+    "file": "boss_apology_submit_3.mp3",
+    "normalizedKey": "态度还算老实！光嘴上说「*」不够，明天九点我要看到最终版，别提什么休息。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_question_challenge_1",
+    "scenario": "boss",
+    "file": "boss_question_challenge_1.mp3",
+    "normalizedKey": "你现在还敢反问我「*」？我在公司待了这么多年，需要跟你逐条解释吗？先去把活干完再谈！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_question_challenge_2",
+    "scenario": "boss",
+    "file": "boss_question_challenge_2.mp3",
+    "normalizedKey": "怎么，跟我咬文嚼字质疑「*」了？大老板只看结果不听你辩解，你别把聪明用错地方。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_question_challenge_3",
+    "scenario": "boss",
+    "file": "boss_question_challenge_3.mp3",
+    "normalizedKey": "问这么多「*」干嘛？你拿工资是来解决问题的，不是来给我出选择题的！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_fact_evidence_1",
+    "scenario": "boss",
+    "file": "boss_fact_evidence_1.mp3",
+    "normalizedKey": "……等一下，你连「*」都留着？行啊，平时看着挺老实，一到关键时刻跟我玩留痕这套是吧！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_fact_evidence_2",
+    "scenario": "boss",
+    "file": "boss_fact_evidence_2.mp3",
+    "normalizedKey": "别、别动不动就把「*」甩群里！当初那句话我也是急着推进项目，你非要跟我算这么细？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_fact_evidence_3",
+    "scenario": "boss",
+    "file": "boss_fact_evidence_3.mp3",
+    "normalizedKey": "行行行，算你狠，把「*」都搬出来了！但我告诉你，职场不是只靠证据说话，也得讲点人情！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_refuse_boundary_1",
+    "scenario": "boss",
+    "file": "boss_refuse_boundary_1.mp3",
+    "normalizedKey": "哟，跟我谈起「*」划界限了？别人都在抢着表现，就你天天把底线挂嘴边，晋升你别惦记了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_refuse_boundary_2",
+    "scenario": "boss",
+    "file": "boss_refuse_boundary_2.mp3",
+    "normalizedKey": "你一句「*」就把我顶回来了？我好心给你锻炼机会，你倒是把门关得比保险柜还严！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_refuse_boundary_3",
+    "scenario": "boss",
+    "file": "boss_refuse_boundary_3.mp3",
+    "normalizedKey": "行，你不接这活、拿「*」当挡箭牌是吧？那我记下了，年底评估咱们再好好聊！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_humor_absurd_1",
+    "scenario": "boss",
+    "file": "boss_humor_absurd_1.mp3",
+    "normalizedKey": "……你刚跟我扯什么「*」？我耳朵都听懵了！少给我演脱口秀，说正经的这版谁来改！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_humor_absurd_2",
+    "scenario": "boss",
+    "file": "boss_humor_absurd_2.mp3",
+    "normalizedKey": "停停停！别拿「*」这种抽象梗糊弄我，我脑壳嗡嗡响——到底今晚能不能交出来？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_humor_absurd_3",
+    "scenario": "boss",
+    "file": "boss_humor_absurd_3.mp3",
+    "normalizedKey": "你这精神状态挺超前啊，还「*」？行吧，算我接不住你这个脑洞，明天按正常节奏弄总行了吧！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_profanity_anger_1",
+    "scenario": "boss",
+    "file": "boss_profanity_anger_1.mp3",
+    "normalizedKey": "哟呵，说你两句就急眼飙脏话了？连「*」都喊出来了，一点情绪管理都没有，正好让我抓着把柄！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_profanity_anger_2",
+    "scenario": "boss",
+    "file": "boss_profanity_anger_2.mp3",
+    "normalizedKey": "你看看你这副样子，还敢冲我拍桌子？骂「*」能解决项目延期吗？HR 那边可都看着呢！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_profanity_anger_3",
+    "scenario": "boss",
+    "file": "boss_profanity_anger_3.mp3",
+    "normalizedKey": "急了？你越失控就越显得理亏！把「*」那股狠劲省下来去把方案重做吧！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_diplomatic_taichi_1",
+    "scenario": "boss",
+    "file": "boss_diplomatic_taichi_1.mp3",
+    "normalizedKey": "你这套「*」说得倒是滴水不漏，听着挺顾全大局，可嘴上客气没用，今晚到底顶不顶得上？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "boss_diplomatic_taichi_2",
+    "scenario": "boss",
+    "file": "boss_diplomatic_taichi_2.mp3",
+    "normalizedKey": "少跟我打太极绕「*」了！态度稳归稳，但我只问你一句：这事儿明天早上给不给得出？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_apology_submit_1",
+    "scenario": "relative",
+    "file": "relative_apology_submit_1.mp3",
+    "normalizedKey": "我就知道你嘴硬心软，这不还是认了「*」嘛！把微信号发二姨，这周六就去见一面！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_apology_submit_2",
+    "scenario": "relative",
+    "file": "relative_apology_submit_2.mp3",
+    "normalizedKey": "肯低头就对了！你早点把「*」听进去，爸妈也不至于天天替你愁得睡不着。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_apology_submit_3",
+    "scenario": "relative",
+    "file": "relative_apology_submit_3.mp3",
+    "normalizedKey": "乖，别跟二姨客气了，既然说到「*」这份上，明天下午我直接拉个相亲群！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_question_challenge_1",
+    "scenario": "relative",
+    "file": "relative_question_challenge_1.mp3",
+    "normalizedKey": "哎呀你这孩子，怎么还顶嘴反问「*」呢？二姨活了大半辈子，吃的盐比你吃的米还多！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_question_challenge_2",
+    "scenario": "relative",
+    "file": "relative_question_challenge_2.mp3",
+    "normalizedKey": "你还问「*」？你看看人家表姐、隔壁小王，谁像你一样跟长辈讲这么多大道理！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_question_challenge_3",
+    "scenario": "relative",
+    "file": "relative_question_challenge_3.mp3",
+    "normalizedKey": "别拿「*」来堵我嘴！我是为你好才多问两句，怎么搞得像二姨害你一样？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_fact_evidence_1",
+    "scenario": "relative",
+    "file": "relative_fact_evidence_1.mp3",
+    "normalizedKey": "咳咳……你别突然跟我摆什么「*」呀！过年吃顿饭你搞得像在公司开审讯会似的！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_fact_evidence_2",
+    "scenario": "relative",
+    "file": "relative_fact_evidence_2.mp3",
+    "normalizedKey": "行行行，你还有「*」给你撑腰！现在的年轻人呀，聊个终身大事还要看数据报表……",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_fact_evidence_3",
+    "scenario": "relative",
+    "file": "relative_fact_evidence_3.mp3",
+    "normalizedKey": "好好好，别念「*」了，一桌亲戚都看着呢，我倒像成反派了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_refuse_boundary_1",
+    "scenario": "relative",
+    "file": "relative_refuse_boundary_1.mp3",
+    "normalizedKey": "哟，跟我摆起「*」划清界限了？翅膀硬了连长辈关心都嫌烦，以后年纪大了别后悔今天没听劝！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_refuse_boundary_2",
+    "scenario": "relative",
+    "file": "relative_refuse_boundary_2.mp3",
+    "normalizedKey": "一句「*」就把二姨打发了？我好心好意替你牵线，你不领情就算了，还给我脸色看？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_refuse_boundary_3",
+    "scenario": "relative",
+    "file": "relative_refuse_boundary_3.mp3",
+    "normalizedKey": "哼，又是「*」！我看你就是挑三拣四，拖到最后好对象全被别人挑光了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_humor_absurd_1",
+    "scenario": "relative",
+    "file": "relative_humor_absurd_1.mp3",
+    "normalizedKey": "你这孩子胡说什么「*」呢！大过年的快呸呸呸，整桌亲戚都被你逗懵了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_humor_absurd_2",
+    "scenario": "relative",
+    "file": "relative_humor_absurd_2.mp3",
+    "normalizedKey": "停停停！再跟我扯「*」我血压都要飙上去了，真拿你这张嘴没办法！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_humor_absurd_3",
+    "scenario": "relative",
+    "file": "relative_humor_absurd_3.mp3",
+    "normalizedKey": "哎哟我去，还「*」？二姨的 CPU 都被你绕烧了，赶紧夹菜吃饭行不行！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_profanity_anger_1",
+    "scenario": "relative",
+    "file": "relative_profanity_anger_1.mp3",
+    "normalizedKey": "哎哟大家快看看，我说一句就急眼了，连「*」都骂出口！真是好心当驴肝肺，白疼你了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_profanity_anger_2",
+    "scenario": "relative",
+    "file": "relative_profanity_anger_2.mp3",
+    "normalizedKey": "怎么还冲长辈发火呢？一提到「*」就炸毛，是不是被我说中痛处心虚了？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_profanity_anger_3",
+    "scenario": "relative",
+    "file": "relative_profanity_anger_3.mp3",
+    "normalizedKey": "你这么大脾气，哪个好人家敢要你？再喊「*」我明天就找你爸妈评理去！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_diplomatic_taichi_1",
+    "scenario": "relative",
+    "file": "relative_diplomatic_taichi_1.mp3",
+    "normalizedKey": "你话绕得真好听，一直提「*」，可感情这事光靠嘴上规划顶什么用，还是得去见见面！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "relative_diplomatic_taichi_2",
+    "scenario": "relative",
+    "file": "relative_diplomatic_taichi_2.mp3",
+    "normalizedKey": "少给二姨画大饼扯「*」了，我现在只问你一句：这周末到底空不空得出两小时？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_apology_submit_1",
+    "scenario": "client",
+    "file": "client_apology_submit_1.mp3",
+    "normalizedKey": "我就知道你们专业配合！既然你都点头说「*」了，那顺便把二期功能也免费打包一起做了吧！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_apology_submit_2",
+    "scenario": "client",
+    "file": "client_apology_submit_2.mp3",
+    "normalizedKey": "早这么爽快说「*」不就好了？预算就按减半算，明天早上八点记得给我发三版初稿！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_apology_submit_3",
+    "scenario": "client",
+    "file": "client_apology_submit_3.mp3",
+    "normalizedKey": "太好了！有你这句「*」我就放心了，新加的五个弹窗页面也算原价里哈。",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_question_challenge_1",
+    "scenario": "client",
+    "file": "client_question_challenge_1.mp3",
+    "normalizedKey": "你还反过来质问我「*」？我是甲方还是你是甲方？怎么别人家供应商都能搞定，就你事儿多！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_question_challenge_2",
+    "scenario": "client",
+    "file": "client_question_challenge_2.mp3",
+    "normalizedKey": "少拿「*」来问我！我们要的是那种“震撼但低调”的感觉，懂不懂商业思维？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_question_challenge_3",
+    "scenario": "client",
+    "file": "client_question_challenge_3.mp3",
+    "normalizedKey": "你问「*」有意思吗？合作要讲诚意，预算砍一半是因为考验你们团队的潜力！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_fact_evidence_1",
+    "scenario": "client",
+    "file": "client_fact_evidence_1.mp3",
+    "normalizedKey": "行、行吧，别把「*」拍我脸上行不行！我又没说不认账，就是想看你们能不能灵活通融一下……",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_fact_evidence_2",
+    "scenario": "client",
+    "file": "client_fact_evidence_2.mp3",
+    "normalizedKey": "……怎么每次都跟我搬「*」啊？搞得我像在欺负乙方似的，先按原版锁死总行了吧！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_fact_evidence_3",
+    "scenario": "client",
+    "file": "client_fact_evidence_3.mp3",
+    "normalizedKey": "好嘛，连「*」都准备好了，算你们风控严密！预算先维持，别再给我发变更函了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_refuse_boundary_1",
+    "scenario": "client",
+    "file": "client_refuse_boundary_1.mp3",
+    "normalizedKey": "怎么什么都要谈「*」？咱们不是长期战略合作吗！这次帮我省点，下个百万级大单全给你们！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_refuse_boundary_2",
+    "scenario": "client",
+    "file": "client_refuse_boundary_2.mp3",
+    "normalizedKey": "一句「*」就想把我拒之门外？信不信我明天就换供应商，还在行业群里说你们很难沟通！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_refuse_boundary_3",
+    "scenario": "client",
+    "file": "client_refuse_boundary_3.mp3",
+    "normalizedKey": "你拿「*」卡死需求，还想不想赚我们公司的钱了？再想想办法，明天我就要结果！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_humor_absurd_1",
+    "scenario": "client",
+    "file": "client_humor_absurd_1.mp3",
+    "normalizedKey": "……等一下，什么叫「*」？你别跟我讲相声！虽然挺好笑，但老板那关我还是过不去啊！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_humor_absurd_2",
+    "scenario": "client",
+    "file": "client_humor_absurd_2.mp3",
+    "normalizedKey": "别再扯「*」了，我刚喝的水差点喷屏幕上！行啦，那个离谱需求我收回去一半还不行吗！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_humor_absurd_3",
+    "scenario": "client",
+    "file": "client_humor_absurd_3.mp3",
+    "normalizedKey": "你这乙方精神状态太超前了，连「*」都能编出来！给正常方案，别整活了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_profanity_anger_1",
+    "scenario": "client",
+    "file": "client_profanity_anger_1.mp3",
+    "normalizedKey": "好啊，这就是你们乙方的服务态度？连「*」都骂出来了，明天我就截屏找你们老板要求退定金！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_profanity_anger_2",
+    "scenario": "client",
+    "file": "client_profanity_anger_2.mp3",
+    "normalizedKey": "急什么呀，一谈需求就崩溃爆粗？你骂「*」就能证明你们交付合格了吗？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_profanity_anger_3",
+    "scenario": "client",
+    "file": "client_profanity_anger_3.mp3",
+    "normalizedKey": "行，截图我已经保存了！你们这么情绪化，我看后续尾款也不用急着结算了！",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_diplomatic_taichi_1",
+    "scenario": "client",
+    "file": "client_diplomatic_taichi_1.mp3",
+    "normalizedKey": "道理你讲了一堆「*」，听着都对，但老板明天就要看效果！你们到底能不能帮我先顶过去？",
+    "matchMode": "exact"
+  },
+  {
+    "id": "client_diplomatic_taichi_2",
+    "scenario": "client",
+    "file": "client_diplomatic_taichi_2.mp3",
+    "normalizedKey": "别光跟我温和地扯「*」啦，给个准话：减半预算能保住多少功能？",
+    "matchMode": "exact"
+  }
+]

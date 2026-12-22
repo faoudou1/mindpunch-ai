@@ -5,71 +5,104 @@
 @layer base {
   html,
   body {
-    background-color: #0B0F19;
-    color: #F1F5F9;
+    background-color: #F6F1E7;
+    color: #141414;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* 赛博风自定义滚动条 */
+  /* 纸本印刷风滚动条 */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: rgba(11, 15, 25, 0.8);
+    background: #EDE6D6;
+    border-left: 1px solid #141414;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(0, 229, 255, 0.28);
-    border-radius: 999px;
+    background: #141414;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 229, 255, 0.52);
+    background: #D9381E;
   }
 }
 
-/* 赛博实验室深空网格背景 */
-.cyber-grid {
-  background-color: #0B0F19;
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.12), transparent 36%),
-    radial-gradient(circle at 82% 18%, rgba(255, 59, 92, 0.11), transparent 38%),
-    radial-gradient(circle at 50% 90%, rgba(124, 58, 237, 0.08), transparent 42%),
-    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+/* 温润新闻纸底色 + 细腻网点纸纹（无渐变发光） */
+.paper-bg {
+  background-color: #F6F1E7;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-/* 细微 CRT 扫描线氛围层（不遮挡交互） */
-.scanlines {
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.015) 0px,
-    rgba(255, 255, 255, 0.015) 1px,
-    transparent 1px,
-    transparent 4px
-  );
+/* 舞台浅象牙网点底 */
+.stage-dots {
+  background-color: #FFFDF7;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-/* 玻璃拟态面板 */
-.glass-card {
-  background: linear-gradient(145deg, rgba(20, 28, 48, 0.82), rgba(12, 17, 31, 0.88));
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+/* 编辑粗野主义主卡片 */
+.brutal-card {
+  background-color: #FFFFFF;
+  border: 3px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
 }
 
-.glass-card-hover {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+/* 次级档案象牙面板 */
+.brutal-panel {
+  background-color: #FFFDF7;
+  border: 2px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
 }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px);
+/* 主按钮：按压时压缩阴影并微位移 */
+.brutal-btn {
+  border: 2px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #141414;
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #141414;
+}
+
+/* 紧凑按钮：用于页眉/标签栏 */
+.brutal-btn-sm {
+  border: 2px solid #141414;
+  box-shadow: 2px 2px 0 #141414;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.brutal-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #141414;
+}
+
+.brutal-btn-sm:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #141414;
+}
+
+/* 硬边输入框 */
+.brutal-input {
+  background-color: #FFFFFF;
+  border: 2px solid #141414;
+  color: #141414;
+}
+
+.brutal-input:focus {
+  outline: none;
+  box-shadow: 3px 3px 0 #141414;
 }
 
 /* 情绪破防裂纹动画 */
@@ -90,40 +123,66 @@
   }
 }
 
-/* 低血量警戒呼吸 */
-@keyframes danger-pulse {
+/* 低血量警戒实线闪烁（无发光） */
+@keyframes danger-blink {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.55);
+    border-color: #141414;
   }
   50% {
-    box-shadow: 0 0 18px 2px rgba(255, 59, 92, 0.85);
+    border-color: #D9381E;
   }
 }
 
-.danger-pulse {
-  animation: danger-pulse 1.15s ease-in-out infinite;
+.danger-blink {
+  animation: danger-blink 0.9s steps(2, start) infinite;
 }
 
-/* 暴击猩红霓虹发光数字 */
-.crit-glow {
-  color: #FF3B5C;
-  text-shadow:
-    0 0 8px rgba(255, 59, 92, 0.95),
-    0 0 18px rgba(255, 59, 92, 0.8),
-    0 0 34px rgba(255, 23, 68, 0.6),
-    0 4px 12px rgba(0, 0, 0, 0.9);
+/* 暴击朱砂红硬阴影文字（无霓虹发光） */
+.crit-ink {
+  color: #D9381E;
+  text-shadow: 3px 3px 0 #141414;
 }
 
-/* 暴击红边震荡反馈 */
-@keyframes crit-ring-pulse {
+/* 暴击舞台边框瞬态闪烁 */
+@keyframes crit-border-flash {
   0% {
-    box-shadow: inset 0 0 0 0 rgba(255, 59, 92, 0.65), 0 0 0 0 rgba(255, 59, 92, 0.45);
+    border-color: #D9381E;
+    box-shadow: 6px 6px 0 #D9381E;
   }
   100% {
-    box-shadow: inset 0 0 42px 0 rgba(255, 59, 92, 0), 0 0 36px 4px rgba(255, 59, 92, 0);
+    border-color: #141414;
+    box-shadow: 4px 4px 0 #141414;
   }
 }
 
 .crit-ring-pulse {
-  animation: crit-ring-pulse 0.46s ease-out forwards;
+  animation: crit-border-flash 0.42s ease-out forwards;
+}
+
+/* 档案卡片悬停微浮起 */
+.brutal-card-hover {
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.brutal-card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #141414;
+}
+
+/* 扁平纸本风朗读声波跳动动画（无发光） */
+@keyframes soundwave-bounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.soundwave-bar {
+  width: 3px;
+  height: 14px;
+  background-color: #141414;
+  transform-origin: bottom;
+  animation: soundwave-bounce 0.65s steps(4, end) infinite;
 }

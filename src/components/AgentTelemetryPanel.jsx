@@ -3,12 +3,12 @@ import { Terminal, ChevronDown, ChevronUp, Copy, Check, Cpu } from 'lucide-react
 import { t } from '../data/i18n.js';
 
 const SOURCE_BADGE = {
-  live: { label: 'LIVE', cls: 'bg-[#22E58B]/15 text-[#22E58B] border-[#22E58B]/45' },
-  mock_fallback: { label: 'FALLBACK', cls: 'bg-[#FFB800]/15 text-[#FFB800] border-[#FFB800]/45' },
-  offline: { label: 'OFFLINE', cls: 'bg-[#00E5FF]/15 text-[#00E5FF] border-[#00E5FF]/40' },
+  live: { label: 'LIVE', bg: '#0F6A4F', fg: '#FFFFFF' },
+  mock_fallback: { label: 'FALLBACK', bg: '#F5B700', fg: '#141414' },
+  offline: { label: 'OFFLINE', bg: '#141414', fg: '#FFFDF7' },
 };
 
-// 默认折叠的技术评委遥测抽屉：实时展示 Trigger / Referee / Coach 原始结构化 JSON
+// 默认折叠的技术评委遥测附录：实时展示 Trigger / Referee / Coach 原始结构化 JSON
 export default function AgentTelemetryPanel({
   telemetry,
   lang = 'zh-CN',
@@ -71,54 +71,69 @@ export default function AgentTelemetryPanel({
   };
 
   return (
-    <section className="glass-card rounded-2xl border border-slate-700/70 overflow-hidden">
+    <section className="brutal-card bg-[#FFFDF7] overflow-hidden">
       {/* 折叠开关条 */}
       <button
         type="button"
         onClick={() => setIsOpen((v) => !v)}
         aria-expanded={isOpen}
-        className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-800/40 transition-colors"
+        className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left bg-[#FFFDF7] hover:bg-[#FEF5D6] transition-colors"
       >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <Terminal className="w-4 h-4 text-[#00E5FF] shrink-0" />
-          <span className="font-mono font-bold text-xs sm:text-sm text-slate-100 truncate">
+        <div className="flex items-center gap-2 min-w-0">
+          <Terminal className="w-4 h-4 text-[#141414] shrink-0" />
+          <span className="font-mono font-extrabold text-xs sm:text-sm text-[#141414] truncate">
             Live Agent Telemetry (JSON)
           </span>
-          <span className={`px-1.5 py-0.5 rounded font-mono text-[9px] font-bold border shrink-0 ${badge.cls}`}>
+          <span
+            className="px-1.5 py-0.5 font-mono text-[9px] font-extrabold border-2 border-[#141414] shrink-0"
+            style={{ backgroundColor: badge.bg, color: badge.fg }}
+          >
             {badge.label}
           </span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <div className="hidden sm:flex items-center gap-1.5 font-mono text-[9px] font-bold">
-            <span className={`px-1.5 py-0.5 rounded border ${activeTurn?.trigger ? 'border-[#FF3B5C]/50 text-[#FF3B5C] bg-[#FF3B5C]/10' : 'border-slate-700 text-slate-500'}`}>
+          <div className="hidden sm:flex items-center gap-1.5 font-mono text-[9px] font-extrabold">
+            <span
+              className={`px-1.5 py-0.5 border-2 border-[#141414] ${
+                activeTurn?.trigger ? 'bg-[#D9381E] text-white' : 'bg-[#FFFFFF] text-[#141414]/45'
+              }`}
+            >
               TRIGGER
             </span>
-            <span className={`px-1.5 py-0.5 rounded border ${activeTurn?.referee ? 'border-[#FFB800]/50 text-[#FFB800] bg-[#FFB800]/10' : 'border-slate-700 text-slate-500'}`}>
+            <span
+              className={`px-1.5 py-0.5 border-2 border-[#141414] ${
+                activeTurn?.referee ? 'bg-[#F5B700] text-[#141414]' : 'bg-[#FFFFFF] text-[#141414]/45'
+              }`}
+            >
               REFEREE
             </span>
-            <span className={`px-1.5 py-0.5 rounded border ${coach?.output ? 'border-[#22E58B]/50 text-[#22E58B] bg-[#22E58B]/10' : 'border-slate-700 text-slate-500'}`}>
+            <span
+              className={`px-1.5 py-0.5 border-2 border-[#141414] ${
+                coach?.output ? 'bg-[#0F6A4F] text-white' : 'bg-[#FFFFFF] text-[#141414]/45'
+              }`}
+            >
               COACH
             </span>
           </div>
           {isOpen ? (
-            <ChevronUp className="w-4 h-4 text-slate-400" />
+            <ChevronUp className="w-4 h-4 text-[#141414]" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400" />
+            <ChevronDown className="w-4 h-4 text-[#141414]" />
           )}
         </div>
       </button>
 
-      {/* 展开内容 */}
+      {/* 展开内容：打字机档案附录 */}
       {isOpen && (
-        <div className="border-t border-slate-800 bg-[#070B14]/90 p-3 sm:p-4 flex flex-col gap-3">
+        <div className="border-t-[3px] border-[#141414] bg-[#FFFFFF] p-3 sm:p-4 flex flex-col gap-3">
           {/* 标签栏 + 回合选择 + 复制 */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap">
               {[
-                { id: 'trigger', label: 'Trigger Agent', color: '#FF3B5C' },
-                { id: 'referee', label: 'Referee Agent', color: '#FFB800' },
-                { id: 'coach', label: 'Coach Agent', color: '#22E58B' },
+                { id: 'trigger', label: 'Trigger Agent', bg: '#D9381E', fg: '#FFFFFF' },
+                { id: 'referee', label: 'Referee Agent', bg: '#F5B700', fg: '#141414' },
+                { id: 'coach', label: 'Coach Agent', bg: '#0F6A4F', fg: '#FFFFFF' },
               ].map((tab) => {
                 const active = activeTab === tab.id;
                 return (
@@ -126,18 +141,12 @@ export default function AgentTelemetryPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold border transition-colors ${
-                      active
-                        ? 'text-white'
-                        : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200'
+                    className={`brutal-btn-sm px-2.5 py-1 font-mono text-[11px] font-extrabold ${
+                      active ? '' : 'bg-[#FFFDF7] text-[#141414]/75 hover:text-[#141414]'
                     }`}
                     style={
                       active
-                        ? {
-                            borderColor: tab.color,
-                            backgroundColor: `${tab.color}20`,
-                            color: tab.color,
-                          }
+                        ? { backgroundColor: tab.bg, color: tab.fg }
                         : undefined
                     }
                   >
@@ -153,7 +162,7 @@ export default function AgentTelemetryPanel({
                   value={selectedRoundIdx === -1 ? turns.length - 1 : selectedRoundIdx}
                   onChange={(e) => setSelectedRoundIdx(Number(e.target.value))}
                   aria-label="Select round telemetry"
-                  className="h-7 rounded-lg bg-slate-900 border border-slate-700 px-2 font-mono text-[10px] text-slate-200 focus:outline-none focus:border-[#00E5FF]"
+                  className="h-7 bg-[#FFFDF7] border-2 border-[#141414] px-2 font-mono font-bold text-[10px] text-[#141414] focus:outline-none"
                 >
                   {turns.map((item, idx) => (
                     <option key={idx} value={idx}>
@@ -166,9 +175,11 @@ export default function AgentTelemetryPanel({
               <button
                 type="button"
                 onClick={handleCopyJson}
-                className="inline-flex items-center gap-1 h-7 px-2.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-[#00E5FF]/50 font-mono text-[10px] font-bold text-slate-300 hover:text-white transition-colors"
+                className={`brutal-btn-sm inline-flex items-center gap-1 h-7 px-2.5 font-mono text-[10px] font-extrabold ${
+                  copied ? 'bg-[#0F6A4F] text-white' : 'bg-[#FFFDF7] text-[#141414] hover:bg-[#F5B700]'
+                }`}
               >
-                {copied ? <Check className="w-3 h-3 text-[#22E58B]" /> : <Copy className="w-3 h-3" />}
+                {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? t(lang, 'copiedBtn') : 'JSON'}</span>
               </button>
             </div>
@@ -176,19 +187,19 @@ export default function AgentTelemetryPanel({
 
           {/* 确定性状态数学核对条（Referee 视图） */}
           {activeTab === 'referee' && activeTurn?.stateMath && (
-            <div className="rounded-xl bg-slate-900/90 border border-[#FFB800]/30 px-3 py-2 font-mono text-[11px] text-slate-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 break-words">
-              <div className="flex items-center gap-1.5 text-[#FFB800] font-bold">
+            <div className="bg-[#FEF5D6] border-2 border-[#141414] px-3 py-2 font-mono text-[11px] text-[#141414] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 break-words">
+              <div className="flex items-center gap-1.5 font-extrabold">
                 <Cpu className="w-3.5 h-3.5 shrink-0" />
                 <span>Deterministic Math:</span>
               </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] sm:text-[11px]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] sm:text-[11px] font-bold">
                 <span>
                   villain_hp = max(0, {activeTurn.stateMath.prevVillainHp} - {activeTurn.stateMath.damageToVillain}) ={' '}
-                  <strong className="text-[#FF3B5C]">{activeTurn.stateMath.newVillainHp}</strong>
+                  <strong className="text-[#D9381E]">{activeTurn.stateMath.newVillainHp}</strong>
                 </span>
                 <span>
                   user_mp = max(0, {activeTurn.stateMath.prevUserMp} - round({activeTurn.stateMath.innerFrictionRisk}×0.25)) ={' '}
-                  <strong className="text-[#00E5FF]">{activeTurn.stateMath.newUserMp}</strong>
+                  <strong className="text-[#0F6A4F]">{activeTurn.stateMath.newUserMp}</strong>
                 </span>
               </div>
             </div>
@@ -197,21 +208,19 @@ export default function AgentTelemetryPanel({
           {/* 回退原因提示 */}
           {((activeTab === 'coach' && coach?.fallbackReason) ||
             (activeTab !== 'coach' && activeTurn?.fallbackReason)) && (
-            <div className="rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/35 px-3 py-1.5 font-mono text-[10px] text-[#FFB800] break-words">
+            <div className="bg-[#FBEAE6] border-2 border-[#D9381E] px-3 py-1.5 font-mono text-[10px] font-bold text-[#D9381E] break-words">
               Fallback Reason: {activeTab === 'coach' ? coach.fallbackReason : activeTurn.fallbackReason}
             </div>
           )}
 
-          {/* 原始 JSON 展示区 */}
-          <pre className="w-full max-h-64 overflow-auto rounded-xl bg-[#050810] border border-slate-800 p-3 font-mono text-[11px] leading-relaxed text-[#7DD3FC] whitespace-pre-wrap break-words">
+          {/* 原始 JSON 展示区（新闻纸打字机风） */}
+          <pre className="w-full max-h-64 overflow-auto bg-[#F6F1E7] border-2 border-[#141414] p-3 font-mono text-[11px] leading-relaxed text-[#141414] whitespace-pre-wrap break-words">
             {jsonText}
           </pre>
 
           {/* 底部元数据 */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
-            <span>
-              {t(lang, 'telemetrySubtitle')}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono font-bold text-[#141414]/60">
+            <span>{t(lang, 'telemetrySubtitle')}</span>
             <span>
               latency:{' '}
               {activeTab === 'coach'

@@ -30,6 +30,7 @@ import {
   playVictory,
   playDefeat,
 } from './utils/soundEngine.js';
+import { speakVillainLine, stopSpeech } from './utils/tts.ts';
 
 export default function App() {
   const initialPrefs = useRef(loadPrefs()).current;
@@ -37,6 +38,11 @@ export default function App() {
   const [view, setView] = useState('home'); // 'home' | 'arena' | 'report'
   const [lang, setLang] = useState(initialPrefs.lang);
   const [isMuted, setIsMutedState] = useState(initialPrefs.isMuted);
+  const [voiceEnabled, setVoiceEnabled] = useState(initialPrefs.voiceEnabled ?? true);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingLineKey, setSpeakingLineKey] = useState(null);
+  const [cantoneseFallback, setCantoneseFallback] = useState(false);
+  const [fallbackTipDismissed, setFallbackTipDismissed] = useState(false);
   const [settings, setSettings] = useState(() => loadSettings());
   const [history, setHistory] = useState(() => loadHistory());
 
@@ -83,16 +89,50 @@ export default function App() {
 
   const pendingReportRef = useRef(null);
   const autoFinishTimerRef = useRef(null);
+  const voiceEnabledRef = useRef(voiceEnabled);
+
+  useEffect(() => {
+    voiceEnabledRef.current = voiceEnabled;
+  }, [voiceEnabled]);
 
   useEffect(() => {
     setMuted(isMuted);
-    savePrefs({ lang, isMuted });
-  }, [lang, isMuted]);
+    savePrefs({ lang, isMuted, voiceEnabled });
+  }, [lang, isMuted, voiceEnabled]);
 
   useEffect(() => {
     return () => {
       if (autoFinishTimerRef.current) clearTimeout(autoFinishTimerRef.current);
+      stopSpeech();
     };
+  }, []);
+
+  const cancelActiveSpeech = useCallback(() => {
+    stopSpeech();
+    setIsSpeaking(false);
+    setSpeakingLineKey(null);
+  }, []);
+
+  const speakLine = useCallback((text, { langCode, sceneId, lineKey = 'current' }) => {
+    if (!text) return;
+    setIsSpeaking(true);
+    setSpeakingLineKey(lineKey);
+    speakVillainLine({
+      text,
+      lang: langCode,
+      scenarioId: sceneId,
+      onStart: () => {
+        setIsSpeaking(true);
+        setSpeakingLineKey(lineKey);
+      },
+      onEnd: () => {
+        setIsSpeaking(false);
+        setSpeakingLineKey(null);
+      },
+      onCantoneseFallback: (usedFallback) => {
+        setCantoneseFallback(Boolean(usedFallback && langCode === 'zh-HK'));
+      },
+    });
   }, []);
 
   const showToast = useCallback((type, title, message) => {
@@ -101,6 +141,9 @@ export default function App() {
 
   const handleToggleLang = () => {
     playClick();
+    cancelActiveSpeech();
+    setCantoneseFallback(false);
+    setFallbackTipDismissed(false);
     const nextLang = lang === 'zh-CN' ? 'zh-HK' : 'zh-CN';
     setLang(nextLang);
 
@@ -125,6 +168,27 @@ export default function App() {
     }
   };
 
+  const handleToggleVoice = () => {
+    playClick();
+    setVoiceEnabled((prev) => {
+      const next = !prev;
+      if (!next) {
+        cancelActiveSpeech();
+        setCantoneseFallback(false);
+      }
+      return next;
+    });
+  };
+
+  const handleReplayLine = useCallback((text, lineKey = 'current') => {
+    playClick();
+    if (isSpeaking && speakingLineKey === lineKey) {
+      cancelActiveSpeech();
+      return;
+    }
+    speakLine(text, { langCode: lang, sceneId: scenarioId, lineKey });
+  }, [isSpeaking, speakingLineKey, cancelActiveSpeech, speakLine, lang, scenarioId]);
+
   const handleSelectDifficulty = (id, lv) => {
     playClick();
     setSelectedDifficulties((prev) => ({ ...prev, [id]: lv }));
@@ -140,7 +204,11 @@ export default function App() {
   const startMatch = useCallback((id, lv) => {
     playClick();
     clearTimers();
+    cancelActiveSpeech();
+    setCantoneseFallback(false);
+    setFallbackTipDismissed(false);
     const sc = getScenarioLocalized(id, lang);
+    const openingLine = sc.opening[lv] || sc.opening[2];
 
     setScenarioId(id);
     setDifficulty(lv);
@@ -149,7 +217,7 @@ export default function App() {
     setUserMp(100);
     setEmotion(lv === 3 ? 'angry' : lv === 2 ? 'smug' : 'cold');
     setTactic(sc.rounds[1].tactic);
-    setVillainLine(sc.opening[lv] || sc.opening[2]);
+    setVillainLine(openingLine);
     setQuickReplies(sc.rounds[1].quickReplies);
     setTurns([]);
     setTelemetry({ turns: [], coach: null });
@@ -168,7 +236,11 @@ export default function App() {
     pendingReportRef.current = null;
     setView('arena');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [lang]);
+
+    if (voiceEnabledRef.current) {
+      speakLine(openingLine, { langCode: lang, sceneId: id, lineKey: 'current' });
+    }
+  }, [lang, cancelActiveSpeech, speakLine]);
 
   const spawnDanmakuAndNumbers = ({ danmaku, damage, mpDelta, isCritical }) => {
     const nowId = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
@@ -207,6 +279,7 @@ export default function App() {
 
   const finalizeReport = (reportObj) => {
     clearTimers();
+    cancelActiveSpeech();
     setActiveReport(reportObj);
     setView('report');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -214,6 +287,7 @@ export default function App() {
 
   const handleSendMessage = async (userMessage) => {
     if (isThinking || isMatchFinished) return;
+    cancelActiveSpeech();
     playSendReply();
     setIsThinking(true);
     setThinkingStage('referee');
@@ -313,6 +387,11 @@ export default function App() {
 
     setIsThinking(false);
 
+    // 若开启语音开关，自动朗读本回合反派新回复
+    if (voiceEnabledRef.current && result.villainReply) {
+      speakLine(result.villainReply, { langCode: lang, sceneId: scenarioId, lineKey: 'current' });
+    }
+
     // 结局判定：villain_hp <= 0 | user_mp <= 0 | round >= 5
     if (result.isFinished) {
       setIsMatchFinished(true);
@@ -392,6 +471,7 @@ export default function App() {
 
   const handleSelectHistoryRecord = (record) => {
     playClick();
+    cancelActiveSpeech();
     setIsHistoryOpen(false);
     setActiveReport(record);
     if (record.coachOutput) {
@@ -411,20 +491,21 @@ export default function App() {
   const handleGoHome = () => {
     playClick();
     clearTimers();
+    cancelActiveSpeech();
     setView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <div className="min-h-screen cyber-grid relative overflow-x-hidden flex flex-col">
-      <div className="fixed inset-0 scanlines pointer-events-none z-0 opacity-60" />
-
+    <div className="min-h-screen paper-bg text-[#141414] relative overflow-x-hidden flex flex-col">
       <div className="relative z-10 flex flex-col min-h-screen">
         <Header
           lang={lang}
           onToggleLang={handleToggleLang}
           isMuted={isMuted}
           onToggleMute={handleToggleMute}
+          voiceEnabled={voiceEnabled}
+          onToggleVoice={handleToggleVoice}
           historyCount={history.length}
           onOpenHistory={() => {
             playClick();
@@ -475,6 +556,12 @@ export default function App() {
               telemetry={telemetry}
               fallbackAlert={fallbackAlert}
               fallbackReason={fallbackReason}
+              isSpeaking={isSpeaking}
+              speakingLineKey={speakingLineKey}
+              voiceEnabled={voiceEnabled}
+              showCantoneseFallbackTip={cantoneseFallback && lang === 'zh-HK' && !fallbackTipDismissed}
+              onDismissCantoneseTip={() => setFallbackTipDismissed(true)}
+              onReplayLine={handleReplayLine}
               onOpenSettings={() => {
                 playClick();
                 setIsSettingsOpen(true);
